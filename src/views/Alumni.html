@@ -1,0 +1,155 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>AlumForge</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tom Select CSS -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<!-- Tom Select JS -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-yellow-50 ...">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between border-b border-slate-200 px-10 py-4 bg-white">
+<div class="flex items-center gap-4 text-slate-800">
+<img src="logo.ico" alt="Logo" class="size-8">
+<h2 class="text-slate-900 text-xl font-bold leading-tight tracking-[-0.015em]">AlumForge</h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-8">
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 text-base font-medium leading-normal" href="/">Home</a>
+<a class="text-slate-600 text-base font-medium leading-normal" href="/about">About</a>
+<a class="text-[#1173d4] bg-blue-100 rounded px-2 text-base font-medium leading-normal" href="/alumini">Alumni</a>
+</div>
+<div class="flex gap-2">
+<button onclick="window.location.href='/login'" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#1173d4] text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors duration-200 hover:bg-[#0f63b6]">
+<span class="truncate">Login / Signup</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 px-40 py-10">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-3 p-4 mb-6">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-slate-800 text-4xl font-bold leading-tight tracking-tight">Our Alumini</h1>
+<p class="text-slate-500 text-base font-normal leading-normal">Explore alumni achievements and find inspiration for your career journey.</p>
+</div>
+</div>
+
+<section class="mb-12">
+<h2 class="text-slate-800 text-2xl font-bold leading-tight tracking-tight px-4 pb-4 pt-5">Featured Alumni</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-4">
+<div class="flex flex-col gap-4 rounded-lg">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-md" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBbpqu-9VY9JomM_TyenO21jhvKaUTEy-2J040zz0zUwwlJVrFVeXGCk7tY1ADiJg6ZiuPZAi2GM_AwiCYQqW6spRpu2KNDTpZU0_cWeK4-QOnuZZzMSg9C9uzOcBmqV8ewwt-26tKOU8ak460UdZhHc6nS3FKi_jwNu3t_7GWCnplEUj2yNGXENHyVFRCjlqpGe-4U50Emc-8h3wtxzhQNQAz7fCZCx_Z4t-pMraCQ5aWU1pdx-rFyvc_JBWBDSs-qtQiCL4eVYkg");'></div>
+<div>
+<p class="text-slate-800 text-lg font-semibold leading-normal">Ethan Carter</p>
+<p class="text-slate-500 text-sm font-normal leading-normal">Software Engineer at Innovatech</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-md" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuALXeD05OJEhBcetlnQyDpEDvXyP4CA2PqG1i07GOee9ZtJqNExhVDvhS7EBjzIYj25XNn8iScXkslbKkHCAqG9juo109ocHOI5ebTqaHvR9BfQHXD2gtr95MHLD1l-dWhmZ6oU0QYxgS7fogwL9-AMPRhRd4xBoLM-0c_0uzVs3O4D_FcPYO7OXDlm0YACJjuDk-Aw22dytt17mQxB_8pOCEyk863jnOPbF5aEXdPBNpA12exPA4NM_x6Z3wTxkMH4OJEzkIKPGak");'></div>
+<div>
+<p class="text-slate-800 text-lg font-semibold leading-normal">Sophia Bennett</p>
+<p class="text-slate-500 text-sm font-normal leading-normal">Lead Designer at DesignCraft</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-md" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJMhHNr2FoOVqJWorUAAtgfqb9mBPr5EEjYDFRsxHZIsGPhWYd-_Y5q-VBxF_SG8CJokZyfqHtmHXaz5qWH1CuQx1Q2Xi5PD95L4SKAOXDWSFM22M-rAs3VyrkBefbowQUmDHbrLhetvzkxrfLv3AIMWB4TJZrwqmjhig1rUoSA-hC7t3UAMijqOU3iJoWNfAgX3wQf3ajElbQKbYGoONBXqwRjbaFM1R9MOdm5Se-z8AtY20itBI0XnD_LDaBpj2iMHXkNqU4QLg");'></div>
+<div>
+<p class="text-slate-800 text-lg font-semibold leading-normal">Oliver Hayes</p>
+<p class="text-slate-500 text-sm font-normal leading-normal">Founder of GreenTech Solutions</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-slate-800 text-2xl font-bold leading-tight tracking-tight px-4 pb-4 pt-5">Alumni Profiles</h2>
+<div class="px-4 py-3 @container">
+<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120 px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Name</th>
+<th class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240 px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Industry</th>
+<th class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360 px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Achievements</th>
+<th class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480 px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Contributions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120 whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-800">Liam Harper</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240 whitespace-nowrap px-6 py-4 text-sm text-slate-500">Technology</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360 px-6 py-4 text-sm text-slate-500">Developed a groundbreaking app</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480 px-6 py-4 text-sm text-slate-500">Mentored students in coding</td>
+</tr>
+<tr>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120 whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-800">Ava Morgan</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240 whitespace-nowrap px-6 py-4 text-sm text-slate-500">Design</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360 px-6 py-4 text-sm text-slate-500">Won a national design award</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480 px-6 py-4 text-sm text-slate-500">Led a design workshop</td>
+</tr>
+<tr>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120 whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-800">Noah Clark</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240 whitespace-nowrap px-6 py-4 text-sm text-slate-500">Entrepreneurship</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360 px-6 py-4 text-sm text-slate-500">Founded a successful startup</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480 px-6 py-4 text-sm text-slate-500">Participated in entrepreneurship events</td>
+</tr>
+<tr>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120 whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-800">Isabella Reed</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240 whitespace-nowrap px-6 py-4 text-sm text-slate-500">Engineering</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360 px-6 py-4 text-sm text-slate-500">Published research in a top journal</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480 px-6 py-4 text-sm text-slate-500">Volunteered in engineering projects</td>
+</tr>
+<tr>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120 whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-800">Jackson Cole</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240 whitespace-nowrap px-6 py-4 text-sm text-slate-500">Finance</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360 px-6 py-4 text-sm text-slate-500">Managed a large investment portfolio</td>
+<td class="table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480 px-6 py-4 text-sm text-slate-500">Organized finance seminars</td>
+</tr>
+</tbody>
+</table>
+</div>
+<style>
+                          @container(max-width:120px){.table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-120{display: none;}}
+                @container(max-width:240px){.table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-240{display: none;}}
+                @container(max-width:360px){.table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-360{display: none;}}
+                @container(max-width:480px){.table-4e5b5f8a-7af3-4886-abb6-f99292bbc50d-column-480{display: none;}}
+              </style>
+</div>
+</section>
+<div class="mb-8 px-4">
+  <div class="bg-yellow-100 border border-yellow-300 rounded-lg p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow">
+    <div>
+      <h3 class="text-xl font-bold text-yellow-800 mb-1 flex items-center gap-2">
+        <span class="material-symbols-outlined align-middle text-2xl">workspace_premium</span>
+        Alumni Community
+      </h3>
+      <p class="text-yellow-900 text-sm">Welcome to the alumni network! Discover, connect, and inspire.</p>
+    </div>
+    <button class="mt-3 md:mt-0 rounded-lg bg-[#1173d4] text-white px-6 py-2 font-semibold hover:bg-blue-700 transition">Share Your Story</button>
+  </div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+  document.querySelectorAll('.tom-select').forEach(function(el) {
+    new TomSelect(el, {
+      create: false,
+      sortField: {
+        field: "text",
+        direction: "asc"
+      }
+    });
+  });
+</script>
+<script data-id="" src="https://tinychat.ai/tinychat.js" async defer></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/09/17/20/20250917204745-3R2KLKX3.js" defer></script>
+</body></html>

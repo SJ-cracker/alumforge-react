@@ -1,0 +1,405 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>AlumForge</title>
+<link href="/logo.ico" rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tom Select CSS -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<!-- Tom Select JS -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+</head>
+<body class="bg-gray-50">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-gray-200 px-10 py-3 bg-white">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-slate-800">
+<img src="/logo.ico" alt="Logo" class="size-8">
+<!-- Change the name to match index.html -->
+<h2 class="text-slate-900 text-xl font-bold leading-tight tracking-[-0.015em]">AlumForge</h2>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-slate-600 hover:text-[#1173d4] text-sm font-medium leading-normal" href="\studentdashboard">Home</a>
+<a class="text-slate-600 hover:text-[#1173d4] text-sm font-medium leading-normal" href="\events ">Events</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4">
+  <button id="open-messages" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1173d4] text-white text-sm font-semibold shadow hover:bg-[#0f63b6] transition">
+    <span class="material-symbols-outlined">chat</span>
+    Messages
+  </button>
+<div><a href="/user_profile.html?id=Ethan"
+   class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 block shadow transition transform hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1173d4]"
+   style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPSi4DcgJ3fs1a_Y74xUkja55NG9SL9sM05ILD3HbG7IyF_SGT0CJcApsR-wl-lfEQfeFHgZp1nLvBuIMNgNEMkPmeZJIW54w6nZmgFHixQFGBZMPBF2YNwacflRue07vikApXucfEUNK3ltGlP01MMzMq8ODFXf9bCxGoidUdlFKjKXVR47ZxtKlPAzx1vJ5OsRi0nVXqFUAlwbKoKPGG3zPB4xFc00ijoIAxjw0ITt0zdx8CmL4Pq4llom9Q5AMRUkZQxnshBaM");'>
+</a></div>
+</div>
+</header>
+<main class="flex-1 px-40 py-10">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-3 p-4 mb-6">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-slate-800 text-4xl font-bold leading-tight tracking-tight"></h1>
+<!-- Place this just above your "Explore Alumni Achievements" section -->
+<h1 id="welcome-msg" class="text-3xl font-bold text-slate-900 mb-2"></h1>
+<script>
+  // Check for ?name= in URL and set localStorage if present
+  function getQueryParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+  const nameFromUrl = getQueryParam('name');
+  if (nameFromUrl) {
+    localStorage.setItem('username', nameFromUrl);
+  }
+  function getLoggedInUser() {
+    return localStorage.getItem('username') || "Guest";
+  }
+  const username = getLoggedInUser();
+  document.getElementById('welcome-msg').textContent = `Welcome, ${username}!`;
+</script>
+<p class="text-slate-500 text-base font-normal leading-normal">Explore alumni achievements and find inspiration for your career journey.</p>
+</div>
+</div>
+<div class="px-4 py-3 bg-white rounded-lg shadow-sm mb-6">
+  <label class="flex flex-col min-w-40 h-12 w-full">
+    <div class="relative w-full flex-1 h-full">
+      <div class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 pointer-events-none">
+        <svg fill="currentColor" height="22px" viewBox="0 0 256 256" width="22px" xmlns="http://www.w3.org/2000/svg">
+          <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+        </svg>
+      </div>
+      <input id="alumni-search"
+        class="form-input w-full rounded-xl border border-gray-200 bg-gray-50 h-12 pl-12 pr-4 text-base text-slate-800 placeholder:text-slate-400 focus:border-[#1173d4] focus:ring-2 focus:ring-[#1173d4] transition"
+        placeholder="Search alumni by industry, achievements, or contributions" />
+    </div>
+  </label>
+  <div class="flex flex-wrap gap-3 p-3 pr-4 mt-2">
+    <div class="relative">
+      <select id="industry-filter" class="tom-select w-48">
+        <option value="all">All Industries</option>
+        <option value="Technology">Technology</option>
+        <option value="Design">Design</option>
+        <option value="Entrepreneurship">Entrepreneurship</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Finance">Finance</option>
+      </select>
+      <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </div>
+    <div class="relative">
+      <select id="achievement-filter"
+        class="tom-select w-48">
+        <option value="all">All Achievements</option>
+        <option value="app">Developed a groundbreaking app</option>
+        <option value="award">Won a national design award</option>
+        <option value="startup">Founded a successful startup</option>
+        <option value="research">Published research in a top journal</option>
+        <option value="portfolio">Managed a large investment portfolio</option>
+      </select>
+      <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </div>
+    <div class="relative">
+      <select id="extracurricular-filter"
+        class="tom-select w-48">
+        <option value="all">All Extracurricular</option>
+        <option value="coding">Mentored students in coding</option>
+        <option value="workshop">Led a design workshop</option>
+        <option value="events">Participated in entrepreneurship events</option>
+        <option value="projects">Volunteered in engineering projects</option>
+        <option value="seminars">Organized finance seminars</option>
+      </select>
+      <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </div>
+    <div class="relative">
+      <select id="year-filter"
+        class="tom-select w-48">
+        <option value="all">All Years</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+      </select>
+      <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </div>
+  </div>
+</div>
+<section class="mb-12">
+<h2 class="text-slate-800 text-2xl font-bold leading-tight tracking-tight px-4 pb-4 pt-5">Featured Alumni</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-4">
+<div class="flex flex-col gap-4 rounded-lg">
+  <a href="/profile.html?id=ethan"
+     class="block rounded-lg shadow-md transition transform hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1173d4]">
+    <div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
+         style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJMhHNr2FoOVqJWorUAAtgfqb9mBPr5EEjYDFRsxHZIsGPhWYd-_Y5q-VBxF_SG8CJokZyfqHtmHXaz5qWH1CuQx1Q2Xi5PD95L4SKAOXDWSFM22M-rAs3VyrkBefbowQUmDHbrLhetvzkxrfLv3AIMWB4TJZrwqmjhig1rUoSA-hC7t3UAMijqOU3iJoWNfAgX3wQf3ajElbQKbYGoONBXqwRjbaFM1R9MOdm5Se-z8AtY20itBI0XnD_LDaBpj2iMHXkNqU4QLg");'>
+    </div>
+  </a>
+  <div>
+    <p class="text-slate-800 text-lg font-semibold leading-normal">Ethan Carter</p>
+    <p class="text-slate-500 text-sm font-normal leading-normal">Software Engineer at Innovatech</p>
+  </div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg">
+  <a href="/profile.html?id=sophia"
+     class="block rounded-lg shadow-md transition transform hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1173d4]">
+    <div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
+         style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuALXeD05OJEhBcetlnQyDpEDvXyP4CA2PqG1i07GOee9ZtJqNExhVDvhS7EBjzIYj25XNn8iScXkslbKkHCAqG9juo109ocHOI5ebTqaHvR9BfQHXD2gtr95MHLD1l-dWhmZ6oU0QYxgS7fogwL9-AMPRhRd4xBoLM-0c_0uzVs3O4D_FcPYO7OXDlm0YACJjuDk-Aw22dytt17mQxB_8pOCEyk863jnOPbF5aEXdPBNpA12exPA4NM_x6Z3wTxkMH4OJEzkIKPGak");'>
+    </div>
+  </a>
+  <div>
+    <p class="text-slate-800 text-lg font-semibold leading-normal">Sophia Bennett</p>
+    <p class="text-slate-500 text-sm font-normal leading-normal">Lead Designer at DesignCraft</p>
+  </div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg">
+  <a href="/profile.html?id=oliver"
+     class="block rounded-lg shadow-md transition transform hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1173d4]">
+    <div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
+         style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJMhHNr2FoOVqJWorUAAtgfqb9mBPr5EEjYDFRsxHZIsGPhWYd-_Y5q-VBxF_SG8CJokZyfqHtmHXaz5qWH1CuQx1Q2Xi5PD95L4SKAOXDWSFM22M-rAs3VyrkBefbowQUmDHbrLhetvzkxrfLv3AIMWB4TJZrwqmjhig1rUoSA-hC7t3UAMijqOU3iJoWNfAgX3wQf3ajElbQKbYGoONBXqwRjbaFM1R9MOdm5Se-z8AtY20itBI0XnD_LDaBpj2iMHXkNqU4QLg");'>
+    </div>
+  </a>
+  <div>
+    <p class="text-slate-800 text-lg font-semibold leading-normal">Oliver Hayes</p>
+    <p class="text-slate-500 text-sm font-normal leading-normal">Founder of GreenTech Solutions</p>
+  </div>
+</div>
+</div>
+</section>
+<section class="mb-12">
+<h2 class="text-slate-800 text-2xl font-bold leading-tight tracking-tight px-4 pb-3 pt-5">Inspiration Board</h2>
+<div class="border-b border-gray-200">
+<nav class="flex px-4 gap-8 -mb-px">
+<a class="flex flex-col items-center justify-center border-b-2 border-[#1173d4] text-[#1173d4] pb-3 pt-4" href="#">
+<p class="text-sm font-bold leading-normal">Stories</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 hover:text-[#1173d4] hover:border-[#1173d4] pb-3 pt-4" href="#">
+<p class="text-sm font-bold leading-normal">Awards</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 hover:text-[#1173d4] hover:border-[#1173d4] pb-3 pt-4" href="#">
+<p class="text-sm font-bold leading-normal">Badges</p>
+</a>
+</nav>
+</div>
+<div class="flex w-full overflow-hidden px-4 py-6">
+<div class="flex items-start justify-start gap-6">
+<div class="flex flex-col justify-center gap-2 w-32 text-left">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7NDXF1cM-1SaAVKq-oV2olgMdk_zIsIhvSjyc2u9wjjhKdWM598CYqa7QrSKGCU3CJlrNMwWqKHRc4eY8NbCbhZYZVAG5JYSfAvjHpyyztBuVhSIAUaeWhtK5QVppfm-oT0ajHyiG8KEK8f0jH7oBJNNAUC99t-qmYd0VXk1d6bEXjUqfc_WC4wA368PfmArbDrghwnTj6EiD8aQkticCv2FN59bHCp6oPfD5aGFncmIB634zNReY9vLDWcdszNQbofH35Tt7LcI");'></div>
+<p class="text-slate-800 text-sm font-medium leading-normal">From Campus to Corporate</p>
+</div>
+<div class="flex flex-col justify-center gap-2 w-32 text-left">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7NDXF1cM-1SaAVKq-oV2olgMdk_zIsIhvSjyc2u9wjjhKdWM598CYqa7QrSKGCU3CJlrNMwWqKHRc4eY8NbCbhZYZVAG5JYSfAvjHpyyztBuVhSIAUaeWhtK5QVppfm-oT0ajHyiG8KEK8f0jH7oBJNNAUC99t-qmYd0VXk1d6bEXjUqfc_WC4wA368PfmArbDrghwnTj6EiD8aQkticCv2FN59bHCp6oPfD5aGFncmIB634zNReY9vLDWcdszNQbofH35Tt7LcI");'></div>
+<p class="text-slate-800 text-sm font-medium leading-normal">Climbing the Ladder</p>
+</div>
+<div class="flex flex-col justify-center gap-2 w-32 text-left">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7NDXF1cM-1SaAVKq-oV2olgMdk_zIsIhvSjyc2u9wjjhKdWM598CYqa7QrSKGCU3CJlrNMwWqKHRc4eY8NbCbhZYZVAG5JYSfAvjHpyyztBuVhSIAUaeWhtK5QVppfm-oT0ajHyiG8KEK8f0jH7oBJNNAUC99t-qmYd0VXk1d6bEXjUqfc_WC4wA368PfmArbDrghwnTj6EiD8aQkticCv2FN59bHCp6oPfD5aGFncmIB634zNReY9vLDWcdszNQbofH35Tt7LcI");'></div>
+<p class="text-slate-800 text-sm font-medium leading-normal">Innovating Solutions</p>
+</div>
+<div class="flex flex-col justify-center gap-2 w-32 text-left">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7NDXF1cM-1SaAVKq-oV2olgMdk_zIsIhvSjyc2u9wjjhKdWM598CYqa7QrSKGCU3CJlrNMwWqKHRc4eY8NbCbhZYZVAG5JYSfAvjHpyyztBuVhSIAUaeWhtK5QVppfm-oT0ajHyiG8KEK8f0jH7oBJNNAUC99t-qmYd0VXk1d6bEXjUqfc_WC4wA368PfmArbDrghwnTj6EiD8aQkticCv2FN59bHCp6oPfD5aGFncmIB634zNReY9vLDWcdszNQbofH35Tt7LcI");'></div>
+<p class="text-slate-800 text-sm font-medium leading-normal">Designing the Future</p>
+</div>
+<div class="flex flex-col justify-center gap-2 w-32 text-left">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7NDXF1cM-1SaAVKq-oV2olgMdk_zIsIhvSjyc2u9wjjhKdWM598CYqa7QrSKGCU3CJlrNMwWqKHRc4eY8NbCbhZYZVAG5JYSfAvjHpyyztBuVhSIAUaeWhtK5QVppfm-oT0ajHyiG8KEK8f0jH7oBJNNAUC99t-qmYd0VXk1d6bEXjUqfc_WC4wA368PfmArbDrghwnTj6EiD8aQkticCv2FN59bHCp6oPfD5aGFncmIB634zNReY9vLDWcdszNQbofH35Tt7LcI");'></div>
+<p class="text-slate-800 text-sm font-medium leading-normal">Breaking Barriers</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Messages Overlay -->
+<div id="messages-overlay" class="fixed inset-0 z-50 hidden bg-black/30">
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="flex w-[min(1100px,95vw)] h-[80vh] bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Sidebar -->
+      <aside class="w-80 border-r border-gray-200 flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3 border-b">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#1173d4]">chat</span>
+            <h3 class="font-bold text-slate-800">Messages</h3>
+          </div>
+          <button id="close-messages" class="p-2 rounded hover:bg-gray-100">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="p-3">
+          <input id="conv-search" type="text" placeholder="Search alumni" class="w-full h-10 rounded-lg border border-gray-200 px-3 text-sm focus:border-[#1173d4] focus:ring-2 focus:ring-[#1173d4]" />
+        </div>
+        <div id="conversation-list" class="flex-1 overflow-y-auto">
+          <!-- Conversations injected here -->
+        </div>
+        <div class="p-3 border-t text-xs text-slate-500">
+          Tip: Click an alumni to start chatting
+        </div>
+      </aside>
+      <!-- Thread -->
+      <section class="flex-1 flex flex-col">
+        <div id="thread-header" class="flex items-center justify-between px-4 py-3 border-b">
+          <div>
+            <h4 id="thread-name" class="font-semibold text-slate-800">Select a conversation</h4>
+            <p id="thread-sub" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="mark-read" class="hidden text-xs px-2 py-1 rounded border border-gray-200 hover:bg-gray-50">Mark read</button>
+          </div>
+        </div>
+        <div id="message-scroller" class="flex-1 overflow-y-auto p-4 bg-slate-50">
+          <!-- Messages injected here -->
+        </div>
+        <form id="message-form" class="p-3 border-t bg-white flex items-center gap-2">
+          <input id="message-input" class="flex-1 h-11 rounded-xl border border-gray-200 px-3 text-sm focus:border-[#1173d4] focus:ring-2 focus:ring-[#1173d4]" placeholder="Write a message..." />
+          <button type="submit" class="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-[#1173d4] text-white text-sm font-semibold shadow hover:bg-[#0f63b6]">
+            <span class="material-symbols-outlined">send</span>
+            Send
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+  <!-- small-screen close target -->
+  <button id="overlay-bg-close" class="absolute inset-0 w-full h-full -z-10"></button>
+  
+</div>
+<script>
+// Simple local chat store
+(function(){
+  const KEY = 'af_messages_v1';
+  const ALUMNI = [
+    { id: 'ethan', name: 'Ethan Carter', title: 'Software Engineer at Innovatech', avatar: 'https://randomuser.me/api/portraits/men/32.jpg' },
+    { id: 'sophia', name: 'Sophia Bennett', title: 'Software Engineer at Innovate Solutions', avatar: 'https://randomuser.me/api/portraits/women/44.jpg' },
+    { id: 'oliver', name: 'Oliver Hayes', title: 'Founder of GreenTech Solutions', avatar: 'https://randomuser.me/api/portraits/men/65.jpg' }
+  ];
+  const qs = (s, r=document) => r.querySelector(s);
+  const qsa = (s, r=document) => Array.from(r.querySelectorAll(s));
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+  }
+  function save(state) {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+  function ensureSeed(state) {
+    // Seed one welcome message if empty
+    let changed = false;
+    ALUMNI.forEach(a => {
+      if (!state[a.id]) { state[a.id] = [{ from: a.id, text: `Hi! I'm ${a.name.split(' ')[0]}. How can I help?`, ts: Date.now()-3600_000, unread: true }]; changed = true; }
+    });
+    if (changed) save(state);
+    return state;
+  }
+  const overlay = qs('#messages-overlay');
+  const openBtn = qs('#open-messages');
+  const closeBtn = qs('#close-messages');
+  const bgClose = qs('#overlay-bg-close');
+  const listEl = qs('#conversation-list');
+  const scroller = qs('#message-scroller');
+  const form = qs('#message-form');
+  const input = qs('#message-input');
+  const convSearch = qs('#conv-search');
+  const threadName = qs('#thread-name');
+  const threadSub = qs('#thread-sub');
+  const markReadBtn = qs('#mark-read');
+  let state = ensureSeed(load());
+  let currentId = null;
+
+  function openOverlay(selectId) {
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    renderList();
+    if (selectId) selectConversation(selectId); else if (!currentId && ALUMNI.length) selectConversation(ALUMNI[0].id);
+  }
+  function closeOverlay() {
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function renderList(filter='') {
+    const f = filter.trim().toLowerCase();
+    listEl.innerHTML = '';
+    ALUMNI.filter(a => !f || a.name.toLowerCase().includes(f) || a.title.toLowerCase().includes(f)).forEach(a => {
+      const msgs = state[a.id] || [];
+      const last = msgs[msgs.length-1];
+      const unread = msgs.some(m => m.from !== 'me' && m.unread);
+      const item = document.createElement('button');
+      item.className = `w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 text-left ${currentId===a.id ? 'bg-blue-50' : ''}`;
+      item.innerHTML = `
+        <img src="${a.avatar}" class="w-10 h-10 rounded-full object-cover"/>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between">
+            <p class="font-semibold text-slate-800 truncate">${a.name}</p>
+            ${unread ? '<span class="ml-2 inline-block w-2 h-2 rounded-full bg-[#1173d4]"></span>' : ''}
+          </div>
+          <p class="text-xs text-slate-500 truncate">${last ? (last.from==='me'?'You: ':'') + last.text : a.title}</p>
+        </div>`;
+      item.addEventListener('click', () => selectConversation(a.id));
+      listEl.appendChild(item);
+    });
+  }
+  function selectConversation(id) {
+    currentId = id;
+    const a = ALUMNI.find(x=>x.id===id);
+    if (!a) return;
+    threadName.textContent = a.name;
+    threadSub.textContent = a.title;
+    renderThread();
+    // mark unread as read
+    (state[id]||[]).forEach(m => m.unread = false);
+    save(state);
+    renderList(convSearch.value);
+  }
+  function renderThread() {
+    scroller.innerHTML = '';
+    const msgs = state[currentId] || [];
+    msgs.forEach(m => {
+      const row = document.createElement('div');
+      const isMe = m.from === 'me';
+      row.className = `w-full flex ${isMe ? 'justify-end' : 'justify-start'} mb-2`;
+      const bubble = document.createElement('div');
+      bubble.className = `max-w-[75%] px-3 py-2 rounded-2xl text-sm shadow ${isMe ? 'bg-[#1173d4] text-white rounded-br-sm' : 'bg-white text-slate-800 rounded-bl-sm border border-gray-200'}`;
+      bubble.textContent = m.text;
+      row.appendChild(bubble);
+      scroller.appendChild(row);
+    });
+    scroller.scrollTop = scroller.scrollHeight;
+  }
+  function sendMessage(text) {
+    if (!currentId) return;
+    state[currentId] = state[currentId] || [];
+    state[currentId].push({ from: 'me', text, ts: Date.now(), unread: false });
+    save(state);
+    renderThread();
+  }
+  // Deep-link: open overlay if URL has ?messages=1 and optional &to=
+  const urlParams = new URLSearchParams(window.location.search);
+  const openParam = urlParams.get('messages');
+  const toParam = urlParams.get('to');
+  if (openParam === '1') {
+    // slight delay to allow DOM to settle
+    setTimeout(() => openOverlay(toParam || undefined), 50);
+  }
+  // events
+  openBtn && openBtn.addEventListener('click', () => openOverlay());
+  closeBtn && closeBtn.addEventListener('click', closeOverlay);
+  bgClose && bgClose.addEventListener('click', closeOverlay);
+  convSearch && convSearch.addEventListener('input', (e)=> renderList(e.target.value));
+  form && form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = (input.value || '').trim();
+    if (!t) return;
+    input.value = '';
+    sendMessage(t);
+  });
+})();
+</script>
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/09/17/20/20250917204745-3R2KLKX3.js" defer></script>
+</div>
+</body>
+</html>

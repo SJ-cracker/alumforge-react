@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>AlumForge</title>
+<link href="/logo.ico" rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="bg-white">
+  <div class="relative flex h-auto min-h-screen w-full flex-col bg-white overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+    <header class="flex items-center justify-between border-b border-slate-200 px-10 py-4">
+      <div class="flex items-center gap-4 text-slate-800">
+        <img src="/logo.ico" alt="Logo" class="size-8">
+        <h2 class="text-slate-900 text-xl font-bold leading-tight tracking-[-0.015em]">AlumForge</h2>
+      </div>
+      <div class="flex flex-1 justify-end items-center gap-8">
+        <div class="hidden md:flex items-center gap-8">
+          <a class="text-slate-600 text-base font-medium leading-normal" href="/">Home</a>
+          <a class="text-[#1173d4] bg-blue-100 rounded px-2 text-base font-medium leading-normal" href="/about">About</a>
+          <a class="text-slate-600 text-base font-medium leading-normal" href="/alumni">Alumni</a>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="window.location.href='/login'" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#1173d4] text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors duration-200 hover:bg-[#0f63b6]">
+            <span class="truncate">Login / Signup</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex flex-1 flex-col">
+      <section class="relative flex min-h-[400px] flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4 py-16 text-white" style='background-image: linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8ia_xVE1YvHqKE8AiZHxBRvp5bkw-kfHAWUm6rK7dY-ygnelqRDl_vi-dic3JHIbOVMwsfUQ0Z4deRchKxtat7C9v2GLH7kOC7knVQw1nhVkKJ0P91paggaw4A1RM8-bmHnAb5E7ORv8xVjobvwONqGWKiMJiGKdCxEYLAZud6Zn_oSe4GsKcD3puOtj0oL7SY3FR1AqDypEgO2crMqVLyIgpL-MTu9FvnRlKWEHwwjupB9sLtlc4xD6JlI07BtnlfFQMeiLk7ck");'>
+        <div class="mx-auto max-w-4xl text-center">
+          <h1 class="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">About TechVista University</h1>
+          <p class="mt-4 text-lg font-light md:text-xl">
+            TechVista University is dedicated to fostering innovation, leadership, and excellence in engineering and technology. Our alumni platform connects students and graduates, empowering them to achieve their career goals and make a positive impact on the world.
+          </p>
+        </div>
+      </section>
+      <section class="bg-slate-50 py-20 px-4">
+        <div class="mx-auto max-w-5xl">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Our Mission</h2>
+            <p class="mt-4 text-lg text-slate-600">
+              To inspire and support the next generation of innovators by providing resources, mentorship, and a vibrant community for lifelong learning and professional growth.
+            </p>
+          </div>
+          <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div class="flex flex-col gap-4 rounded-lg bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg">
+              <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-[#1173d4]">
+                <span class="material-symbols-outlined"> groups </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-lg font-bold text-slate-900">Community</h3>
+                <p class="text-sm text-slate-500">Building strong connections among students, alumni, and faculty.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4 rounded-lg bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg">
+              <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-[#1173d4]">
+                <span class="material-symbols-outlined"> work </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-lg font-bold text-slate-900">Career Support</h3>
+                <p class="text-sm text-slate-500">Guiding students and alumni towards successful career paths.</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-4 rounded-lg bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-lg">
+              <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-[#1173d4]">
+                <span class="material-symbols-outlined"> lightbulb </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="text-lg font-bold text-slate-900">Innovation</h3>
+                <p class="text-sm text-slate-500">Encouraging creative thinking and problem-solving for a better future.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-white border-t border-slate-200">
+      <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
+          <div class="flex flex-wrap justify-center gap-x-6 gap-y-4">
+            <a class="text-base text-slate-500 hover:text-slate-900" href="#">Privacy Policy</a>
+            <a class="text-base text-slate-500 hover:text-slate-900" href="#">Terms of Service</a>
+            <a class="text-base text-slate-500 hover:text-slate-900" href="#">Contact Us</a>
+          </div>
+          <p class="text-base text-slate-500">© 2024 TechVista University. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+<script data-id="" src="https://tinychat.ai/tinychat.js" async defer></script>
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/09/17/20/20250917204745-3R2KLKX3.js" defer></script>
+</body>
+</html>

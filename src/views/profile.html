@@ -1,0 +1,233 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Alumni Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<!-- Common Header for all pages -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-gray-200 px-10 py-3 bg-white">
+  <div class="flex items-center gap-8">
+    <div class="flex items-center gap-3 text-slate-800">
+      <img src="/logo.ico" alt="Logo" class="size-8">
+      <h2 class="text-slate-900 text-xl font-bold leading-tight tracking-[-0.015em]">AlumForge</h2>
+    </div>
+    <div class="flex items-center gap-6">
+      <a class="text-slate-600 hover:text-[#1173d4] text-sm font-medium leading-normal" href="\studentdashboard">Home</a>
+      <a class="text-slate-600 hover:text-[#1173d4] text-sm font-medium leading-normal" href="\events ">Events</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <!-- Profile picture clickable, goes to your profile page -->
+    <a href="/profile.html?id=sandra"
+       class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 block shadow transition transform hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1173d4]"
+       style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPSi4DcgJ3fs1a_Y74xUkja55NG9SL9sM05ILD3HbG7IyF_SGT0CJcApsR-wl-lfEQfeFHgZp1nLvBuIMNgNEMkPmeZJIW54w6nZmgFHixQFGBZMPBF2YNwacflRue07vikApXucfEUNK3ltGlP01MMzMq8ODFXf9bCxGoidUdlFKjKXVR47ZxtKlPAzx1vJ5OsRi0nVXqFUAlwbKoKPGG3zPB4xFc00ijoIAxjw0ITt0zdx8CmL4Pq4llom9Q5AMRUkZQxnshBaM");'>
+    </a>
+  </div>
+</header>
+<body class="bg-slate-50" style="font-family: 'Manrope', sans-serif;">
+  <div id="profile-root" class="max-w-5xl mx-auto py-16 flex gap-10">
+    <!-- Profile will be injected here -->
+  </div>
+  <script>
+  // Simulated database
+  const alumniDB = {
+    "ethan": {
+      name: "Ethan Carter",
+      title: "Software Engineer at Innovatech",
+      year: "Class of 2018",
+      location: "Austin, TX",
+      photo: "https://randomuser.me/api/portraits/men/32.jpg",
+      timeline: [
+        { role: "Principal Engineer", company: "Innovatech", years: "2023 - Present" },
+        { role: "Lead Software Engineer", company: "Innovatech", years: "2020 - 2023" },
+        { role: "Software Engineer", company: "Innovatech", years: "2018 - 2020" }
+      ],
+      gallery: [
+        { src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb", label: "Certificate of Achievement" },
+        { src: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308", label: "Company event photo" },
+        { src: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca", label: "Team building activity video" }
+      ],
+      badges: ["Innovation Award", "Mentorship Excellence", "Cultural Champion"],
+      bio: "Ethan is passionate about building scalable tech solutions and mentoring young engineers."
+    },
+    "sophia": {
+      name: "Sophia Bennett",
+      title: "Software Engineer at Innovate Solutions",
+      year: "Class of 2016",
+      location: "San Francisco, CA",
+      photo: "https://randomuser.me/api/portraits/women/44.jpg",
+      timeline: [
+        { role: "Principal Engineer", company: "Innovate Solutions", years: "2022 - Present" },
+        { role: "Lead Software Engineer", company: "Innovate Solutions", years: "2020 - 2022" },
+        { role: "Senior Software Engineer", company: "Innovate Solutions", years: "2018 - 2020" },
+        { role: "Software Engineer", company: "Innovate Solutions", years: "2016 - 2018" }
+      ],
+      gallery: [
+        { src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb", label: "Certificate of Achievement" },
+        { src: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308", label: "Company event photo" },
+        { src: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca", label: "Team building activity video" }
+      ],
+      badges: ["Innovation Award", "Mentorship Excellence", "Cultural Champion"],
+      bio: "Sophia has been actively involved in mentoring junior engineers and contributing to the company's inclusive culture initiatives. She has led workshops on diversity and inclusion and has been a mentor in the company's mentorship program."
+    },
+    "oliver": {
+      name: "Oliver Hayes",
+      title: "Founder of GreenTech Solutions",
+      year: "Class of 2015",
+      location: "Seattle, WA",
+      photo: "https://randomuser.me/api/portraits/men/65.jpg",
+      timeline: [
+        { role: "CEO", company: "GreenTech Solutions", years: "2020 - Present" },
+        { role: "CTO", company: "GreenTech Solutions", years: "2017 - 2020" }
+      ],
+      gallery: [
+        { src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb", label: "Startup Launch" },
+        { src: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308", label: "GreenTech Team" },
+        { src: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca", label: "Award Ceremony" }
+      ],
+      badges: ["Startup Star", "Eco Innovator"],
+      bio: "Oliver is dedicated to sustainable technology and entrepreneurship, leading GreenTech to new heights."
+    }
+  };
+
+  // Get alumni ID from URL
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const isGuest = localStorage.getItem('isGuest') === 'true';
+  let username;
+  if (isGuest) {
+    username = localStorage.getItem('username') || 'Guest';
+    const alumni = alumniDB[id] || alumniDB["sophia"];
+    document.getElementById('profile-root').innerHTML = `
+    <aside class="w-80 bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center">
+    <img src="${alumni.photo}" alt="${alumni.name}" class="w-32 h-32 rounded-full object-cover mb-4 shadow">
+    <h2 class="text-xl font-bold text-slate-900 mb-1">${alumni.name}</h2>
+    <p class="text-slate-600 text-base mb-1">${alumni.title}</p>
+    <p class="text-slate-500 text-sm mb-1">${alumni.year}</p>
+    <p class="text-slate-400 text-sm mb-4 flex items-center gap-1">
+      <span class="material-symbols-outlined align-middle text-base text-slate-400">location_on</span>
+      ${alumni.location}
+    </p>
+    <div id="connect-section"></div>
+  </aside>
+      <section class="flex-1 bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center justify-center">
+        <h3 class="text-lg font-bold mb-4">Welcome, ${username}!</h3>
+        <p class="text-slate-700 mb-6">This is your profile page. More features coming soon.</p>
+      </section>
+    `;
+  } else {
+    const alumni = alumniDB[id] || alumniDB["sophia"]; // fallback to Sophia
+    document.getElementById('profile-root').innerHTML = `
+      <aside class="w-80 bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center">
+        <img src="${alumni.photo}" alt="${alumni.name}" class="w-32 h-32 rounded-full object-cover mb-4 shadow">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">${alumni.name}</h2>
+        <p class="text-slate-600 text-base mb-1">${alumni.title}</p>
+        <p class="text-slate-500 text-sm mb-1">${alumni.year}</p>
+        <p class="text-slate-400 text-sm mb-4 flex items-center gap-1">
+          <span class="material-symbols-outlined align-middle text-base text-slate-400">location_on</span>
+          ${alumni.location}
+        </p>
+        <div id="connect-section"></div>
+      </aside>
+      <section class="flex-1 bg-white rounded-2xl shadow-lg p-8">
+        <nav class="flex gap-8 border-b mb-8">
+          <a href="#" class="pb-2 text-slate-600 font-medium border-b-2 border-transparent hover:border-[#1173d4] hover:text-[#1173d4]">About</a>
+          <a href="#" class="pb-2 text-[#1173d4] font-medium border-b-2 border-[#1173d4]">Achievements</a>
+          <a href="#" class="pb-2 text-slate-600 font-medium border-b-2 border-transparent hover:border-[#1173d4] hover:text-[#1173d4]">Contributions</a>
+        </nav>
+        <h3 class="text-lg font-bold mb-4">Career Timeline</h3>
+        <ul class="mb-8">
+          ${alumni.timeline.map(item => `
+            <li class="flex items-center gap-4 mb-4">
+              <span class="material-symbols-outlined text-[#1173d4]">work</span>
+              <div>
+                <div class="font-semibold text-slate-800">${item.role}</div>
+                <div class="text-slate-500 text-sm">${item.company}</div>
+                <div class="text-slate-400 text-xs">${item.years}</div>
+              </div>
+            </li>
+          `).join('')}
+        </ul>
+        <h3 class="text-lg font-bold mb-4">Multimedia Gallery</h3>
+        <div class="flex gap-4 mb-8">
+          ${alumni.gallery.map(img => `
+            <div class="w-32 h-24 rounded-lg overflow-hidden shadow">
+              <img src="${img.src}" alt="${img.label}" class="w-full h-full object-cover">
+              <div class="text-xs text-center text-slate-600 mt-1">${img.label}</div>
+            </div>
+          `).join('')}
+        </div>
+        <h3 class="text-lg font-bold mb-2">Mentoring & Cultural Contributions</h3>
+        <p class="text-slate-700 mb-6">${alumni.bio}</p>
+        <h3 class="text-lg font-bold mb-2">Recognition Badges</h3>
+        <div class="flex gap-2 flex-wrap">
+          ${alumni.badges.map(badge => `
+            <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 text-slate-700 px-3 py-1 text-xs font-semibold border border-gray-200">
+              <span class="material-symbols-outlined text-base text-slate-400">workspace_premium</span> ${badge}
+            </span>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Wait until the alumni template is injected and #connect-section exists
+  function initConnectUI() {
+    const connectSection = document.getElementById('connect-section');
+    if (!connectSection) return false;
+
+  // Create Connect button
+  const connectBtn = document.createElement('button');
+  connectBtn.className = 'w-full mt-2 rounded-lg bg-[#1173d4] text-white px-4 py-2 font-semibold flex items-center justify-center gap-2 hover:bg-[#0f63b6] transition';
+  connectBtn.innerHTML = '<span class="material-symbols-outlined text-lg">person_add</span> Connect';
+  connectSection.appendChild(connectBtn);
+
+  // Create Waiting message
+  const waitingMsg = document.createElement('div');
+  waitingMsg.className = 'w-full mt-2 rounded-lg bg-yellow-100 text-yellow-800 px-4 py-2 font-semibold flex items-center justify-center gap-2';
+  waitingMsg.style.display = 'none';
+  waitingMsg.innerHTML = '<span class="material-symbols-outlined text-lg">hourglass_empty</span> Waiting for alumni to accept...';
+  connectSection.appendChild(waitingMsg);
+
+  // Create Message button
+  const messageBtn = document.createElement('button');
+  messageBtn.className = 'w-full mt-2 rounded-lg bg-green-600 text-white px-4 py-2 font-semibold flex items-center justify-center gap-2 hover:bg-green-700 transition';
+  messageBtn.style.display = 'none';
+  messageBtn.innerHTML = '<span class="material-symbols-outlined text-lg">chat</span> Message';
+  connectSection.appendChild(messageBtn);
+
+  // Connect button click handler
+  connectBtn.onclick = function() {
+    connectBtn.style.display = 'none';
+    waitingMsg.style.display = 'flex';
+    setTimeout(function() {
+      waitingMsg.style.display = 'none';
+      messageBtn.style.display = 'flex';
+    }, 2500);
+  };
+
+  // Message button should open the full Messages overlay on the dashboard
+  messageBtn.onclick = function() {
+    const params = new URLSearchParams(window.location.search);
+    const toId = params.get('id') || '';
+    window.location.href = `/studentdashboard?messages=1&to=${encodeURIComponent(toId)}`;
+  };
+    return true;
+  }
+  if (!initConnectUI()) {
+    const timer = setInterval(() => {
+      if (initConnectUI()) clearInterval(timer);
+    }, 100);
+    // Safety timeout after 5s
+    setTimeout(() => clearInterval(timer), 5000);
+  }
+});
+</script>
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/09/17/20/20250917204745-3R2KLKX3.js" defer></script>
+</body>
+</html>

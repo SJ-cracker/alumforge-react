@@ -1,0 +1,111 @@
+<html><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>AlumForge</title>
+<link href="/logo.ico" rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-color: #1173d4;
+        --secondary-color: #f0f2f4;
+        --text-primary: #111418;
+        --text-secondary: #617589;
+      }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-slate-200 px-10 py-4">
+<div class="flex items-center gap-4 text-slate-800">
+<img src="/logo.ico" alt="Logo" class="size-8">
+<h2 class="text-slate-900 text-xl font-bold leading-tight tracking-[-0.015em]">AlumForge</h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-8">
+<div class="hidden md:flex items-center gap-8">
+</div>
+<div class="flex gap-2">
+</div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-16 bg-gray-50">
+<div class="w-full max-w-lg space-y-12">
+<div class="text-center">
+<h1 class="text-4xl font-bold tracking-tighter text-[var(--text-primary)]">Welcome to Alumni Connect</h1>
+<p class="mt-4 text-lg text-[var(--text-secondary)]">Connect with successful alumni, explore career paths, and get inspired. Your data privacy is our priority.</p>
+</div>
+<div class="space-y-8">
+<div class="grid grid-cols-2 gap-4 rounded-lg bg-[var(--secondary-color)] p-2">
+<button class="rounded-md py-2.5 text-sm font-semibold text-white bg-[var(--primary-color)]">User / Admin</button>
+<button onclick="window.location.href='/alumniregistration'" class="rounded-md py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-gray-200">Alumni Registration</button>
+</div>
+<div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+  <div id="error-message"></div>
+  <div class="space-y-6">
+    <form method="POST" action="/login" class="space-y-6">
+  <div>
+    <label class="text-sm font-medium text-[var(--text-primary)]" for="student-email">College Email</label>
+    <input class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm h-12 px-4"
+      id="student-email" name="email" placeholder="you@college.edu" type="email" required />
+  </div>
+  <div>
+    <label class="text-sm font-medium text-[var(--text-primary)]" for="student-password">Password</label>
+    <input class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm h-12 px-4"
+      id="student-password" name="password" placeholder="••••••••" type="password" required />
+  </div>
+  <button type="submit" class="w-full rounded-lg bg-[var(--primary-color)] py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700">Login</button>
+  <button type="button" onclick="window.location.href='/quicklogin.html'" class="w-full rounded-lg bg-gray-200 text-[var(--text-primary)] py-3 text-sm font-bold mt-2 hover:bg-gray-300">Quick Login (Guest)</button>
+</form>
+</div>
+</div>
+<div class="hidden rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+<div class="space-y-6">
+<div>
+<label class="text-sm font-medium text-[var(--text-primary)]" for="alumni-email">College Email</label>
+<input class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm h-12 px-4" id="alumni-email" placeholder="you@college.edu" type="email"/>
+</div>
+<div>
+<label class="text-sm font-medium text-[var(--text-primary)]" for="alumni-password">Create Password</label>
+<input class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm h-12 px-4" id="alumni-password" placeholder="••••••••" type="password"/>
+</div>
+<div>
+<label class="text-sm font-medium text-[var(--text-primary)]" for="alumni-confirm-password">Confirm Password</label>
+<input class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-[var(--primary-color)] focus:ring-[var(--primary-color)] sm:text-sm h-12 px-4" id="alumni-confirm-password" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-4">
+<label class="flex items-start gap-3">
+<input class="h-5 w-5 rounded border-gray-300 text-[var(--primary-color)] focus:ring-[var(--primary-color)] mt-0.5" type="checkbox"/>
+<p class="text-sm text-[var(--text-secondary)]">I consent to share my career achievements (like job title and company) with current students for inspirational purposes. Your personal contact information will never be shared.</p>
+</label>
+<label class="flex items-start gap-3">
+<input class="h-5 w-5 rounded border-gray-300 text-[var(--primary-color)] focus:ring-[var(--primary-color)] mt-0.5" type="checkbox"/>
+<p class="text-sm text-[var(--text-secondary)]">I agree to the <a class="font-medium text-[var(--primary-color)] hover:underline" href="#">Terms of Service</a> and <a class="font-medium text-[var(--primary-color)] hover:underline" href="#">Privacy Policy</a>.</p>
+</label>
+</div>
+<button class="w-full rounded-lg bg-[var(--primary-color)] py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700">Register as Alumni</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('error')) {
+    document.getElementById('error-message').innerHTML = `
+      <div class="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-left flex items-center gap-3">
+        <div>
+          <span class="font-semibold text-red-700">Invalid credentials.</span>
+          <div class="text-sm text-red-600">Your email or password is incorrect. Please try again.</div>
+        </div>
+      </div>
+    `;
+  }
+</script>
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/09/17/20/20250917204745-3R2KLKX3.js" defer></script>
+</div>
+</div>
+
+</body></html>
